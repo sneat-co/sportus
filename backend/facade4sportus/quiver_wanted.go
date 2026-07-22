@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/dal-go/dalgo/dal"
+	dalrecord "github.com/dal-go/record"
 	"github.com/sneat-co/sneat-go-core/facade"
 	"github.com/sneat-co/sportus/backend/dbo4sportus"
 	"github.com/strongo/validation"
@@ -20,9 +21,9 @@ func validateBrands(ctx context.Context, brands []string, db dal.DB) error {
 	if len(brands) == 0 {
 		return nil
 	}
-	records := make([]dal.Record, len(brands))
+	records := make([]dalrecord.Record, len(brands))
 	for i, brand := range brands {
-		records[i] = dal.NewRecord(dal.NewKeyWithID("Brand", brand))
+		records[i] = dalrecord.NewRecord(dalrecord.NewKeyWithID("Brand", brand))
 	}
 	if err := db.GetMulti(ctx, records); err != nil {
 		return fmt.Errorf("failed to check brands: %w", err)
@@ -45,7 +46,7 @@ func CreateWanted(ctx facade.ContextWithUser, request CreateWantedRequest) (id s
 		return "", err
 	}
 	err = db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
-		record := dal.NewRecordWithIncompleteKey(dbo4sportus.QuiverWantedCollection, reflect.String, &request.Wanted)
+		record := dalrecord.NewRecordWithIncompleteKey(dbo4sportus.QuiverWantedCollection, reflect.String, &request.Wanted)
 		request.UserID = userCtx.GetUserID()
 		if err := tx.Insert(ctx, record); err != nil {
 			return fmt.Errorf("failed to create wanted record: %w", err)
@@ -72,9 +73,9 @@ func DeleteWanted(ctx facade.ContextWithUser, request DeleteWantedRequest) error
 	}
 	userCtx := ctx.User()
 	return db.RunReadwriteTransaction(ctx, func(ctx context.Context, tx dal.ReadwriteTransaction) error {
-		key := dal.NewKeyWithID(dbo4sportus.QuiverWantedCollection, request.ID)
+		key := dalrecord.NewKeyWithID(dbo4sportus.QuiverWantedCollection, request.ID)
 		var wanted dbo4sportus.Wanted
-		if err := tx.Get(ctx, dal.NewRecordWithData(key, &wanted)); err != nil {
+		if err := tx.Get(ctx, dalrecord.NewRecordWithData(key, &wanted)); err != nil {
 			return err
 		}
 		if wanted.UserID != userCtx.GetUserID() {

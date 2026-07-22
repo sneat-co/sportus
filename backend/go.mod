@@ -3,9 +3,10 @@ module github.com/sneat-co/sportus/backend
 go 1.26
 
 require (
-	github.com/dal-go/dalgo v0.63.0
-	github.com/sneat-co/sneat-core-modules v0.46.2
-	github.com/sneat-co/sneat-go-core v0.60.3
+	github.com/dal-go/dalgo v0.63.1
+	github.com/dal-go/record v0.1.0
+	github.com/sneat-co/sneat-core-modules v0.53.5
+	github.com/sneat-co/sneat-go-core v0.60.4
 	github.com/stretchr/testify v1.11.1
 	github.com/strongo/validation v0.0.10
 )
@@ -24,6 +25,6 @@ require (
 	github.com/strongo/logus v0.4.1 // indirect
 	github.com/strongo/random v0.0.1 // indirect
 	github.com/strongo/slice v0.3.5 // indirect
-	github.com/strongo/strongoapp v0.31.46 // indirect
+	github.com/strongo/strongoapp v0.31.48 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )

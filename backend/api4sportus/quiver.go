@@ -22,16 +22,23 @@ func registerQuiverHandlers(handle extension.HTTPHandleFunc) {
 	handle(http.MethodDelete, quiverWantedPathPrefix+"delete_wanted", deleteWantedItem)
 }
 
+var (
+	verifyRequestAndCreateUserContext = apicore.VerifyRequestAndCreateUserContext
+	decodeRequestBody                 = apicore.DecodeRequestBody
+	createWanted                      = facade4sportus.CreateWanted
+	deleteWanted                      = facade4sportus.DeleteWanted
+)
+
 func createWantedItem(w http.ResponseWriter, r *http.Request) {
-	ctx, err := apicore.VerifyRequestAndCreateUserContext(w, r, verify.DefaultJsonWithAuthRequired)
+	ctx, err := verifyRequestAndCreateUserContext(w, r, verify.DefaultJsonWithAuthRequired)
 	if err != nil {
 		return
 	}
 	request := facade4sportus.CreateWantedRequest{Wanted: dbo4sportus.Wanted{}}
-	if err := apicore.DecodeRequestBody(w, r, &request); err != nil {
+	if err := decodeRequestBody(w, r, &request); err != nil {
 		return
 	}
-	id, err := facade4sportus.CreateWanted(ctx, request)
+	id, err := createWanted(ctx, request)
 	if err != nil {
 		httpserver.HandleError(ctx, err, "createWantedItem", w, r)
 		return
@@ -45,12 +52,12 @@ func updateWantedItem(w http.ResponseWriter, _ *http.Request) {
 }
 
 func deleteWantedItem(w http.ResponseWriter, r *http.Request) {
-	ctx, err := apicore.VerifyRequestAndCreateUserContext(w, r, verify.DefaultJsonWithAuthRequired)
+	ctx, err := verifyRequestAndCreateUserContext(w, r, verify.DefaultJsonWithAuthRequired)
 	if err != nil {
 		return
 	}
 	request := facade4sportus.DeleteWantedRequest{ID: r.URL.Query().Get("id")}
-	if err = facade4sportus.DeleteWanted(ctx, request); err != nil {
+	if err = deleteWanted(ctx, request); err != nil {
 		httpserver.HandleError(ctx, err, "deleteWantedItem", w, r)
 	}
 	w.WriteHeader(http.StatusOK)

@@ -36,9 +36,11 @@ func validateBrands(ctx context.Context, brands []string, db dal.DB) error {
 	return nil
 }
 
+var getSneatDB = facade.GetSneatDB
+
 func CreateWanted(ctx facade.ContextWithUser, request CreateWantedRequest) (id string, err error) {
 	userCtx := ctx.User()
-	db, err := facade.GetSneatDB(ctx)
+	db, err := getSneatDB(ctx)
 	if err != nil {
 		return "", err
 	}
@@ -67,7 +69,7 @@ func (v *DeleteWantedRequest) Validate() error {
 }
 
 func DeleteWanted(ctx facade.ContextWithUser, request DeleteWantedRequest) error {
-	db, err := facade.GetSneatDB(ctx)
+	db, err := getSneatDB(ctx)
 	if err != nil {
 		return err
 	}

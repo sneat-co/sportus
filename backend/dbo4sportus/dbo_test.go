@@ -33,6 +33,9 @@ func TestItemAndSpotValidation(t *testing.T) {
 	assert.NoError(t, Spot{SpotBrief: SpotBrief{Title: "Spot"}}.Validate())
 	assert.Error(t, Spot{SpotBrief: SpotBrief{Title: " "}}.Validate())
 	assert.NoError(t, SpotVisit{UserID: "u1", SpotID: "s1", CheckedInAt: created}.Validate())
+	assert.NoError(t, SpotVisit{UserID: "u1", SpotID: "s1", CheckedInAt: created, CheckedOutAt: created.Add(time.Hour)}.Validate())
+	assert.Error(t, SpotVisit{UserID: "", SpotID: "s1", CheckedInAt: created}.Validate())
+	assert.Error(t, SpotVisit{UserID: "u1", SpotID: "", CheckedInAt: created}.Validate())
 	assert.Error(t, SpotVisit{UserID: "u1", SpotID: "s1", CheckedInAt: created, CheckedOutAt: created.Add(-time.Second)}.Validate())
 }
 

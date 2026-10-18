@@ -1,4 +1,4 @@
-name: Go CI
+name: Backend CI
 
 on:
   push:
@@ -8,30 +8,20 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  test:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend
-    env:
+  backend:
+    uses: strongo/cicd/.github/workflows/workflow.yml@main
+    permissions:
+      contents: write
+    secrets:
+      GH_TOKEN: ${{ secrets.SNEAT_CI_READWRITE_TOKEN }}
+    with:
+      working_directory: backend
       GOPRIVATE: github.com/sneat-co
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-go@v7
-        with:
-          go-version-file: backend/go.mod
-          cache-dependency-path: backend/go.sum
-      - name: Authenticate private Go modules
-        run: >-
-          git config --global
-          url."https://${{ secrets.SNEAT_CI_READWRITE_TOKEN }}:x-oauth-basic@github.com/sneat-co/".insteadOf
-          "https://github.com/sneat-co/"
-      - run: go mod download
-      - run: go vet ./...
-      - run: go test -coverprofile=coverage.out ./...
-      - name: Enforce aggregate coverage floor
-        run: |
-          coverage="$(go tool cover -func=coverage.out | awk '/^total:/ {gsub(/%/, "", $3); print $3}')"
-          awk -v coverage="$coverage" 'BEGIN { if (coverage + 0 < 100.0) { printf "coverage %.1f%% is below the 100.0%% requirement\\n", coverage; exit 1 } }'
-      - run: go build ./...
+      goprivate_git_host: github.com/sneat-co
+      disable-version-bumping: true
+      min_test_coverage_percent: 100

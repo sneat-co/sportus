@@ -10,7 +10,7 @@ require (
 	github.com/sneat-co/sneat-core-modules v0.65.13
 	github.com/sneat-co/sneat-go-core v0.66.3
 	github.com/stretchr/testify v1.12.1
-	github.com/strongo/validation v0.0.10
+	github.com/strongo/validation v0.0.17
 )
 
 require (

@@ -22,6 +22,8 @@ github.com/dal-go/dalgo v0.102.6 h1:iBogUOXpGe6N9ZvSnyWILLZ1YYPnJrWFvd6wiyjBkuY=
 github.com/dal-go/dalgo v0.102.6/go.mod h1:KmMQvq9i/7sz2bCH859CbQqgx2XalOi7n1oWMhWMYlc=
 github.com/dal-go/dalgo v0.103.1 h1:XFV0n/g1h0ZWsjmodRntcsyHB7vc3EAdnuXrj/xupis=
 github.com/dal-go/dalgo v0.103.1/go.mod h1:KmMQvq9i/7sz2bCH859CbQqgx2XalOi7n1oWMhWMYlc=
+github.com/dal-go/dalgo v0.104.0 h1:IJ6vT7vUBFqSepqeHhtT6+3xPqeICwiizzemIeUELpc=
+github.com/dal-go/dalgo v0.104.0/go.mod h1:KmMQvq9i/7sz2bCH859CbQqgx2XalOi7n1oWMhWMYlc=
 github.com/dal-go/record v0.1.5 h1:lkPxiJA7S2oE5tA0WUayezd+lmaiEekrEcGz/HRhzLg=
 github.com/dal-go/record v0.1.5/go.mod h1:PuoOCH74/Vf+pIVWSdrMg7OdUmlSlPgj68yJ+gM42To=
 github.com/mschoch/smat v0.2.0 h1:8imxQsjDm8yFEAVBe7azKmKSgzSkZXDuKkSq9374khM=
@@ -52,6 +54,8 @@ github.com/sneat-co/sneat-core-modules v0.128.14 h1:4ku+ofJNeUUPeTEsTmrZRqOVWFzz
 github.com/sneat-co/sneat-core-modules v0.128.14/go.mod h1:fdiWJ0enj+z4w7lYvQR+mDwwOcDL/42EkQJuFXtlt5Q=
 github.com/sneat-co/sneat-core-modules v0.128.15 h1:xv4yimle1s6FoTG8iEO4txXt6OGWUbo2oSJdrNA0xGw=
 github.com/sneat-co/sneat-core-modules v0.128.15/go.mod h1:KAQkLwKowoIttTON5ynbW4PTkRhCt6mqygSQv6eUUDI=
+github.com/sneat-co/sneat-core-modules v0.129.1 h1:v/DLssbGwKRsHZ4FThAmNNjjRVm+cMCTjYrt86uubyc=
+github.com/sneat-co/sneat-core-modules v0.129.1/go.mod h1:fkg1oIh3qggnnTIV4ooRuK2BV/NJV8cGkDBul3PUv2A=
 github.com/sneat-co/sneat-go-core v0.77.1 h1:msVhjIcHs9bjZGlXTcSH2nVwiLIhu+2DvophNLDkXqE=
 github.com/sneat-co/sneat-go-core v0.77.1/go.mod h1:MFOzoIyuu4muT6d6onJss/iaoqCSv6NpwKNC9B3iDWI=
 github.com/sneat-co/sneat-go-core v0.77.3 h1:tGSYuRmlgVblTbpSlPoldmqZeei9ZvUhnlu5fOm+L2k=
